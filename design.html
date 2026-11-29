@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Picture — 29 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1024px; height: 1024px; overflow: hidden; background: #f6efdc;
+    font-family: Arial, Helvetica, sans-serif; color: #16233f; }
+  .page { width: 1024px; height: 1024px; padding: 7px 14px 6px; }
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; font-weight: bold; letter-spacing: 1.5px;
+    border-bottom: 2.5px solid #16233f; padding-bottom: 4px; }
+  .topbar .red { color: #b3261e; }
+  /* ---------- masthead ---------- */
+  .masthead { text-align: center; position: relative; padding: 2px 0 0; }
+  .masthead h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 900;
+    font-size: 94px; line-height: 1.02; letter-spacing: 3px; color: #16233f; }
+  .masthead .stamp { position: absolute; right: 6px; top: 14px; transform: rotate(6deg);
+    border: 2.5px solid #b3261e; color: #b3261e; font-weight: bold; font-size: 13px;
+    letter-spacing: 2px; padding: 3px 8px; border-radius: 3px; background: #f6efdc; }
+  .redline { text-align: center; font-family: Georgia, serif; font-style: italic;
+    font-size: 15.5px; color: #b3261e; padding: 2px 0 4px; letter-spacing: .4px; }
+  /* ---------- UTC timeline ---------- */
+  .timeline { display: flex; border-top: 2px solid #16233f; border-bottom: 2px solid #16233f;
+    padding: 3px 0; margin-bottom: 4px; }
+  .timeline .tl { flex: 1; padding: 0 7px; border-left: 1.5px solid #c9bfa4; }
+  .timeline .tl:first-child { border-left: none; padding-left: 0; }
+  .timeline .t { font-size: 12.5px; font-weight: bold; color: #b3261e; }
+  .timeline .e { font-size: 9.5px; line-height: 1.2; }
+  .timeline .lab { font-size: 9px; font-weight: bold; letter-spacing: 1px; color: #16233f;
+    writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 0 2px; }
+  /* ---------- region band ---------- */
+  .regions { display: flex; justify-content: space-between; background: #16233f; color: #f6efdc;
+    font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 5px; }
+  .regions .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  /* ---------- numbers band ---------- */
+  .numbers { border: 2px solid #16233f; background: #fffdf4; padding: 4px 10px 5px; margin-bottom: 6px; }
+  .numbers .nlab { font-size: 10px; font-weight: bold; letter-spacing: 2px; color: #b3261e; }
+  .numbers .row { display: flex; justify-content: space-between; }
+  .numbers .stat { text-align: center; flex: 1; }
+  .numbers .big { font-family: Georgia, serif; font-weight: 900; font-size: 24px; line-height: 1.05; color: #16233f; }
+  .numbers .cap { font-size: 8.5px; line-height: 1.2; color: #444; white-space: nowrap; }
+  /* ---------- cards ---------- */
+  .heroes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 5px; }
+  .mids { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 5px; }
+  .card { background: #fffdf4; border: 2px solid #16233f; position: relative; padding: 0 0 4px; }
+  .card .scene { position: relative; border-bottom: 2px solid #16233f; overflow: hidden; }
+  .card .scene svg { display: block; width: 100%; height: 100%; }
+  .card .badge { position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%;
+    background: #b3261e; color: #fff; font-size: 12px; font-weight: bold; line-height: 22px;
+    text-align: center; z-index: 3; border: 1.5px solid #fff; }
+  .card .banner { position: absolute; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+    bottom: 5px; background: #16233f; color: #ffe9a8; font-size: 11.5px; font-weight: bold;
+    letter-spacing: .8px; padding: 2px 8px; white-space: nowrap; z-index: 3; }
+  .card .loc { font-size: 9px; font-weight: bold; letter-spacing: 1px; padding: 4px 7px 0; }
+  .card .pill { float: right; font-size: 8.5px; font-weight: bold; letter-spacing: .8px;
+    padding: 1px 5px; border-radius: 8px; color: #fff; margin: 3px 6px 0 0; }
+  .pill.confirmed { background: #2e7d32; } .pill.official { background: #2456a6; }
+  .pill.reported { background: #d96c00; } .pill.claim { background: #6a3fa0; }
+  .card h2 { font-family: Georgia, serif; font-weight: 900; padding: 3px 7px 0; line-height: 1.08; }
+  .heroes h2 { font-size: 19px; }
+  .mids h2 { font-size: 14.5px; }
+  .card p { font-size: 10.5px; line-height: 1.3; padding: 2px 7px 0; }
+  .mids p { font-size: 9px; }
+  .card .src { font-size: 8.5px; color: #666; padding: 3px 7px 0; letter-spacing: .4px; }
+  .heroes .scene { height: 74px; }
+  .mids .scene { height: 36px; }
+  .mids .banner { font-size: 9px; padding: 1px 5px; bottom: 3px; }
+  .mids .badge { width: 18px; height: 18px; font-size: 10px; line-height: 18px; }
+  .hl { background: rgba(255, 235, 120, .6); padding: 0 2px; }
+  /* ---------- briefs ---------- */
+  .briefs { border-top: 2.5px solid #16233f; padding-top: 3px; }
+  .briefs .blab { font-size: 10px; font-weight: bold; letter-spacing: 2px; color: #b3261e; margin-bottom: 2px; }
+  .briefs .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 14px; }
+  .brief { display: flex; font-size: 10px; line-height: 1.2; padding: 1px 0; align-items: baseline; }
+  .brief .n { flex: 0 0 20px; font-weight: bold; font-size: 10px; }
+  .brief .lead { font-weight: bold; }
+  .brief .src { margin-left: auto; flex: 0 0 auto; font-size: 8.5px; color: #666; padding-left: 6px; }
+  /* ---------- date check + footer ---------- */
+  .datecheck { border: 2px solid #b3261e; background: #fdeceb; padding: 3px 8px; margin-top: 4px;
+    font-size: 10px; line-height: 1.3; }
+  .datecheck b { color: #b3261e; letter-spacing: 1px; }
+  .footer { display: flex; justify-content: space-between; font-size: 8.5px; color: #555;
+    padding-top: 2px; letter-spacing: .3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <span>THE WORLD IN ONE PICTURE</span>
+    <span class="red">36 STORIES &middot; 5 REGIONS &middot; ALL FROM THIS ONE DAY</span>
+    <span>SUNDAY EDITION</span>
+  </div>
+
+  <div class="masthead">
+    <h1>29 NOV 2026</h1>
+    <div class="stamp">SUNDAY</div>
+  </div>
+  <div class="redline">Spain votes &middot; tankers burn in Hormuz &middot; Kyiv offers a front-line ceasefire</div>
+
+  <div class="timeline">
+    <div class="lab">UTC TIMELINE</div>
+    <div class="tl"><div class="t">08:00</div><div class="e">Polls open in Spain</div></div>
+    <div class="tl"><div class="t">10:50</div><div class="e">3 killed in Ukraine strikes</div></div>
+    <div class="tl"><div class="t">11:19</div><div class="e">Trump shipyard gaggle</div></div>
+    <div class="tl"><div class="t">11:40</div><div class="e">Zelenskyy: Russia hits power grid</div></div>
+    <div class="tl"><div class="t">18:00</div><div class="e">NFL Sunday games begin</div></div>
+    <div class="tl"><div class="t">19:00</div><div class="e">Polls close in Spain</div></div>
+  </div>
+
+  <div class="regions">
+    <span><span class="dot" style="background:#2456a6"></span>EUROPE 11</span>
+    <span><span class="dot" style="background:#b3261e"></span>MIDDLE EAST 7</span>
+    <span><span class="dot" style="background:#2e7d32"></span>ASIA 6</span>
+    <span><span class="dot" style="background:#d96c00"></span>AFRICA 3</span>
+    <span><span class="dot" style="background:#0f766e"></span>AMERICAS 9</span>
+  </div>
+
+  <div class="numbers">
+    <div class="nlab">THE DAY IN NUMBERS</div>
+    <div class="row">
+      <div class="stat"><div class="big">1,017</div><div class="cap">drones Russia says downed</div></div>
+      <div class="stat"><div class="big">2,000,000</div><div class="cap">barrels aboard mined tanker</div></div>
+      <div class="stat"><div class="big">350</div><div class="cap">seats in Spain&rsquo;s Congress</div></div>
+      <div class="stat"><div class="big">10</div><div class="cap">students killed in school blast</div></div>
+      <div class="stat"><div class="big">60+</div><div class="cap">killed in Myanmar airstrikes</div></div>
+      <div class="stat"><div class="big">6.2</div><div class="cap">Kamchatka quake magnitude</div></div>
+    </div>
+  </div>
+
+  <!-- ================= HEROES ================= -->
+  <div class="heroes">
+
+    <!-- 1 SPAIN -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 320 118" preserveAspectRatio="xMidYMid slice">
+          <rect x="0" y="0" width="320" height="118" fill="#eef2f8"/>
+          <!-- parliament hemicycle background -->
+          <path d="M40 96 A120 120 0 0 1 280 96" fill="none" stroke="#c9d4e8" stroke-width="10"/>
+          <path d="M70 96 A90 90 0 0 1 250 96" fill="none" stroke="#dbe3f0" stroke-width="10"/>
+          <g fill="#2456a6"><circle cx="90" cy="72" r="5"/><circle cx="130" cy="58" r="5"/><circle cx="160" cy="54" r="5"/><circle cx="190" cy="58" r="5"/><circle cx="230" cy="72" r="5"/></g>
+          <g fill="#b3261e"><circle cx="110" cy="64" r="5"/><circle cx="150" cy="56" r="5"/><circle cx="170" cy="56" r="5"/><circle cx="210" cy="64" r="5"/></g>
+          <!-- ballot box foreground -->
+          <rect x="118" y="66" width="84" height="44" fill="#f6efdc" stroke="#16233f" stroke-width="2.5"/>
+          <rect x="118" y="66" width="84" height="10" fill="#b3261e"/>
+          <rect x="118" y="76" width="84" height="4" fill="#f2c200"/>
+          <rect x="150" y="70" width="20" height="3" fill="#16233f"/>
+          <rect x="146" y="40" width="28" height="26" fill="#fffdf4" stroke="#16233f" stroke-width="2" transform="rotate(8 160 53)"/>
+          <path d="M152 54 l6 6 l10 -12" fill="none" stroke="#2e7d32" stroke-width="3"/>
+        </svg>
+        <div class="badge">1</div>
+        <div class="banner">350 SEATS &middot; 176 TO WIN</div>
+      </div>
+      <div class="loc" style="color:#2456a6">MADRID &middot; POLITICS <span class="pill reported">REPORTED</span></div>
+      <h2>Spain votes, far right at the door of power</h2>
+      <p>Polls put the PP first at 31%, PSOE 29%, Vox 18% &mdash; but the PP likely needs Vox to govern, a first for the far right since Franco.</p>
+      <div class="src">Source: Reuters &middot; The Guardian &middot; polls at 09:47 UTC</div>
+    </div>
+
+    <!-- 2 HORMUZ -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 320 118" preserveAspectRatio="xMidYMid slice">
+          <rect x="0" y="0" width="320" height="118" fill="#fde8d8"/>
+          <!-- sun + strait background -->
+          <circle cx="268" cy="26" r="18" fill="#f2a541"/>
+          <path d="M0 78 Q40 70 80 78 T160 78 T240 78 T320 78 L320 118 L0 118 Z" fill="#7fb3d5"/>
+          <path d="M0 88 Q40 82 80 88 T160 88 T240 88 T320 88 L320 118 L0 118 Z" fill="#5b8fb8"/>
+          <!-- mine chain in water -->
+          <g stroke="#16233f" stroke-width="2"><line x1="30" y1="92" x2="52" y2="98"/><line x1="52" y1="98" x2="74" y2="92"/><line x1="74" y1="92" x2="96" y2="98"/></g>
+          <g fill="#16233f"><circle cx="30" cy="90" r="6"/><circle cx="52" cy="96" r="6"/><circle cx="74" cy="90" r="6"/><circle cx="96" cy="96" r="6"/></g>
+          <g stroke="#16233f" stroke-width="1.5"><line x1="30" y1="84" x2="30" y2="96"/><line x1="52" y1="90" x2="52" y2="102"/><line x1="74" y1="84" x2="74" y2="96"/><line x1="96" y1="90" x2="96" y2="102"/></g>
+          <!-- tanker foreground -->
+          <rect x="120" y="52" width="170" height="26" fill="#8a2f2a" stroke="#16233f" stroke-width="2.5"/>
+          <rect x="120" y="52" width="170" height="7" fill="#5b1f1c"/>
+          <rect x="252" y="34" width="34" height="18" fill="#f6efdc" stroke="#16233f" stroke-width="2"/>
+          <rect x="262" y="26" width="8" height="10" fill="#16233f"/>
+          <!-- flames -->
+          <path d="M140 52 Q132 30 148 22 Q144 38 156 30 Q154 44 166 34 Q168 46 158 52 Z" fill="#f2a541"/>
+          <path d="M196 52 Q190 34 202 26 Q200 40 210 32 Q210 44 202 52 Z" fill="#e2571e"/>
+          <path d="M150 52 Q146 40 154 36 Q152 46 158 42 Q158 48 154 52 Z" fill="#ffd23f"/>
+          <!-- barrels annotation -->
+          <g><rect x="16" y="30" width="86" height="18" fill="#fffdf4" stroke="#16233f" stroke-width="1.5"/><text x="22" y="43" font-size="10.5" font-weight="bold" fill="#16233f">2 TANKERS HIT</text></g>
+        </svg>
+        <div class="badge">2</div>
+        <div class="banner">2M BARRELS ABOARD</div>
+      </div>
+      <div class="loc" style="color:#b3261e">STRAIT OF HORMUZ &middot; CONFLICT <span class="pill reported">REPORTED</span></div>
+      <h2>Two tankers hit mines and burn in Hormuz</h2>
+      <p>Two oil tankers struck sea mines, Iran&rsquo;s Guards say; one carries 2M+ barrels. The Saudi coalition answers with strikes.</p>
+      <div class="src">Source: IRGC via Yeni Safak &middot; Al Jazeera</div>
+    </div>
+
+    <!-- 3 UKRAINE -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 320 118" preserveAspectRatio="xMidYMid slice">
+          <rect x="0" y="0" width="320" height="118" fill="#1d2b4a"/>
+          <!-- night sky + stars -->
+          <g fill="#ffe9a8"><circle cx="30" cy="18" r="2"/><circle cx="80" cy="10" r="1.6"/><circle cx="140" cy="22" r="2"/><circle cx="210" cy="12" r="1.6"/><circle cx="290" cy="20" r="2"/><circle cx="250" cy="34" r="1.4"/><circle cx="110" cy="34" r="1.4"/></g>
+          <!-- city lights background -->
+          <g fill="#3a4a6b"><rect x="0" y="88" width="34" height="30"/><rect x="40" y="78" width="28" height="40"/><rect x="74" y="92" width="30" height="26"/><rect x="252" y="82" width="30" height="36"/><rect x="288" y="94" width="32" height="24"/></g>
+          <g fill="#ffd23f"><rect x="8" y="94" width="4" height="4"/><rect x="20" y="102" width="4" height="4"/><rect x="48" y="84" width="4" height="4"/><rect x="58" y="96" width="4" height="4"/><rect x="82" y="98" width="4" height="4"/><rect x="260" y="88" width="4" height="4"/><rect x="272" y="100" width="4" height="4"/><rect x="296" y="100" width="4" height="4"/></g>
+          <!-- front-line ribbon -->
+          <path d="M0 100 L320 96" stroke="#b3261e" stroke-width="3" stroke-dasharray="10 6"/>
+          <!-- drone swarm -->
+          <g fill="#c9d4e8" stroke="#16233f" stroke-width="1">
+            <path d="M120 30 l14 -6 l14 6 l-14 4 Z"/><circle cx="134" cy="30" r="3" fill="#16233f"/>
+            <path d="M170 22 l12 -5 l12 5 l-12 4 Z"/><circle cx="182" cy="22" r="3" fill="#16233f"/>
+            <path d="M210 40 l12 -5 l12 5 l-12 4 Z"/><circle cx="222" cy="40" r="3" fill="#16233f"/>
+          </g>
+          <!-- interception bursts -->
+          <g stroke="#ffd23f" stroke-width="2.5"><line x1="150" y1="52" x2="158" y2="44"/><line x1="150" y1="52" x2="142" y2="44"/><line x1="150" y1="52" x2="150" y2="42"/><line x1="196" y1="58" x2="204" y2="50"/><line x1="196" y1="58" x2="188" y2="50"/><line x1="196" y1="58" x2="196" y2="48"/></g>
+          <circle cx="150" cy="52" r="4" fill="#ffd23f"/><circle cx="196" cy="58" r="4" fill="#ffd23f"/>
+          <!-- annotation -->
+          <g><rect x="14" y="56" width="112" height="18" fill="#fffdf4" stroke="#16233f" stroke-width="1.5"/><text x="20" y="69" font-size="10" font-weight="bold" fill="#16233f">140 IN &middot; 101 DOWN</text></g>
+        </svg>
+        <div class="badge">3</div>
+        <div class="banner">CEASEFIRE ON THE LINE</div>
+      </div>
+      <div class="loc" style="color:#b3261e">KYIV &middot; WAR <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Kyiv offers a front-line ceasefire</h2>
+      <p>Zelenskyy tells Al Jazeera Ukraine is ready to stop along the front line &mdash; as Russia claims 1,017 drones downed.</p>
+      <div class="src">Source: Al Jazeera &middot; The New Voice of Ukraine</div>
+    </div>
+
+  </div>
+
+  <!-- ================= MID CARDS ================= -->
+  <div class="mids">
+
+    <!-- 4 SAUDI / PAKISTAN -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#fde8d8"/>
+          <path d="M20 44 Q100 4 180 40" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="7 5"/>
+          <path d="M100 50 L112 22 L124 50 Z" fill="#16233f"/><circle cx="112" cy="18" r="4" fill="#b3261e"/>
+          <path d="M30 50 L44 30 L58 50 Z" fill="#2456a6"/><rect x="28" y="50" width="32" height="5" fill="#16233f"/>
+          <path d="M150 50 L164 30 L178 50 Z" fill="#2e7d32"/><rect x="148" y="50" width="32" height="5" fill="#16233f"/>
+        </svg>
+        <div class="badge">4</div>
+        <div class="banner">TROOPS TO RIYADH</div>
+      </div>
+      <div class="loc" style="color:#b3261e">RIYADH &middot; CONFLICT <span class="pill reported">REPORTED</span></div>
+      <h2>Pakistan sends troops as Houthis hit Saudi</h2>
+      <p>Pakistan deploys troops to Saudi Arabia; the Saudi-led coalition says it is striking Houthi targets.</p>
+      <div class="src">Source: NDTV &middot; Yeni Safak</div>
+    </div>
+
+    <!-- 5 AFGHANISTAN -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#f3ead2"/>
+          <rect x="60" y="22" width="80" height="30" fill="#fffdf4" stroke="#16233f" stroke-width="2"/>
+          <path d="M54 24 L100 8 L146 24 Z" fill="#b3261e"/>
+          <rect x="72" y="34" width="12" height="12" fill="#7fb3d5" stroke="#16233f" stroke-width="1.5"/>
+          <rect x="116" y="34" width="12" height="12" fill="#7fb3d5" stroke="#16233f" stroke-width="1.5"/>
+          <g stroke="#e2571e" stroke-width="2.5"><line x1="168" y1="26" x2="178" y2="18"/><line x1="168" y1="26" x2="158" y2="18"/><line x1="168" y1="26" x2="168" y2="14"/><line x1="168" y1="26" x2="178" y2="30"/><line x1="168" y1="26" x2="158" y2="30"/></g>
+          <circle cx="168" cy="26" r="5" fill="#f2a541"/>
+          <path d="M20 52 L30 44 L40 52 L50 44" fill="none" stroke="#16233f" stroke-width="1.5"/>
+        </svg>
+        <div class="badge">5</div>
+        <div class="banner">10 KILLED &middot; 110 HURT</div>
+      </div>
+      <div class="loc" style="color:#d96c00">ASADABAD &middot; DISASTER <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Blast by a school kills 10 students</h2>
+      <p>An explosion near a school in eastern Afghanistan kills 10 students and wounds about 110 people.</p>
+      <div class="src">Source: OneTurn &middot; wires</div>
+    </div>
+
+    <!-- 6 ISRAEL UNITY -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#eef2f8"/>
+          <rect x="60" y="34" width="80" height="6" fill="#8a6d3b" stroke="#16233f" stroke-width="1.5"/>
+          <rect x="66" y="40" width="5" height="14" fill="#8a6d3b"/><rect x="129" y="40" width="5" height="14" fill="#8a6d3b"/>
+          <g stroke="#16233f" stroke-width="2" fill="#2456a6"><rect x="52" y="16" width="22" height="18" rx="2"/><rect x="126" y="16" width="22" height="18" rx="2"/></g>
+          <path d="M84 26 Q100 34 116 26" fill="none" stroke="#b3261e" stroke-width="3"/>
+          <circle cx="100" cy="28" r="6" fill="#f2a541" stroke="#16233f" stroke-width="1.5"/>
+        </svg>
+        <div class="badge">6</div>
+        <div class="banner">UNITY TALKS</div>
+      </div>
+      <div class="loc" style="color:#2456a6">TEL AVIV &middot; POLITICS <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Netanyahu and Eisenkot open unity talks</h2>
+      <p>Caretaker PM Netanyahu and rival Eisenkot meet on a unity government and a rotating premiership.</p>
+      <div class="src">Source: Yeni Safak &middot; Likud</div>
+    </div>
+
+    <!-- 7 GAZA -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#e8f0e8"/>
+          <path d="M30 12 L170 12 L170 50 L30 50 Z" fill="#c9bfa4" stroke="#16233f" stroke-width="2"/>
+          <path d="M100 12 L88 30 L104 38 L96 50" fill="none" stroke="#16233f" stroke-width="2.5"/>
+          <path d="M70 26 q10 -12 22 -4 q14 -6 18 6 q-8 10 -20 6 q-12 4 -20 -8" fill="#fffdf4" stroke="#16233f" stroke-width="1.5"/>
+          <path d="M74 22 l-8 -6 M74 22 l-10 0" stroke="#16233f" stroke-width="1.5"/>
+          <circle cx="92" cy="22" r="1.6" fill="#16233f"/>
+        </svg>
+        <div class="badge">7</div>
+        <div class="banner">CEASEFIRE STRAINED</div>
+      </div>
+      <div class="loc" style="color:#b3261e">GAZA &middot; CONFLICT <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Two killed in Gaza despite ceasefire</h2>
+      <p>Israeli drone strikes and gunfire kill two Palestinians and wound others, despite the 10 Oct ceasefire.</p>
+      <div class="src">Source: Yeni Safak</div>
+    </div>
+
+    <!-- 8 MYANMAR -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#f3e2d2"/>
+          <path d="M20 50 L60 18 L100 50 Z" fill="#b3261e"/><path d="M80 50 L130 14 L180 50 Z" fill="#8a2f2a"/>
+          <circle cx="60" cy="26" r="3" fill="#ffe9a8"/><circle cx="130" cy="22" r="3" fill="#ffe9a8"/>
+          <g stroke="#e2571e" stroke-width="2.5"><line x1="170" y1="20" x2="180" y2="12"/><line x1="170" y1="20" x2="160" y2="12"/><line x1="170" y1="20" x2="170" y2="8"/><line x1="170" y1="20" x2="180" y2="24"/><line x1="170" y1="20" x2="160" y2="24"/></g>
+          <circle cx="170" cy="20" r="4" fill="#f2a541"/>
+        </svg>
+        <div class="badge">8</div>
+        <div class="banner">60+ KILLED</div>
+      </div>
+      <div class="loc" style="color:#b3261e">MYANMAR &middot; CONFLICT <span class="pill reported">REPORTED</span></div>
+      <h2>Airstrikes kill 60+, hit a wedding</h2>
+      <p>Myanmar airstrikes kill more than 60 people, including guests at a wedding, reports say.</p>
+      <div class="src">Source: OneTurn</div>
+    </div>
+
+    <!-- 9 DUTERTE -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#e8e4f2"/>
+          <rect x="30" y="40" width="140" height="6" fill="#16233f"/>
+          <g fill="#fffdf4" stroke="#16233f" stroke-width="2"><rect x="40" y="18" width="12" height="22"/><rect x="66" y="18" width="12" height="22"/><rect x="92" y="18" width="12" height="22"/><rect x="118" y="18" width="12" height="22"/><rect x="144" y="18" width="12" height="22"/></g>
+          <path d="M28 18 L100 6 L172 18 Z" fill="#6a3fa0" stroke="#16233f" stroke-width="2"/>
+          <rect x="150" y="30" width="26" height="6" fill="#8a6d3b" transform="rotate(-24 163 33)"/>
+          <rect x="146" y="42" width="34" height="4" fill="#8a6d3b"/>
+        </svg>
+        <div class="badge">9</div>
+        <div class="banner">TRIAL OPENS</div>
+      </div>
+      <div class="loc" style="color:#6a3fa0">THE HAGUE &middot; JUSTICE <span class="pill reported">REPORTED</span></div>
+      <h2>Duterte&rsquo;s ICC trial begins</h2>
+      <p>The ex-president&rsquo;s trial reopens memories of the violent drug war, as proceedings start in The Hague.</p>
+      <div class="src">Source: BBC &middot; OneTurn</div>
+    </div>
+
+    <!-- 10 TRUMP -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#dfe9f5"/>
+          <path d="M30 50 L70 50 L64 34 L36 34 Z" fill="#5b8fb8" stroke="#16233f" stroke-width="2"/>
+          <rect x="44" y="22" width="6" height="12" fill="#16233f"/>
+          <path d="M120 50 L120 10" stroke="#16233f" stroke-width="3"/>
+          <path d="M120 12 L168 26" stroke="#16233f" stroke-width="2.5"/>
+          <path d="M168 26 L168 34 M168 26 L160 30" stroke="#16233f" stroke-width="2"/>
+          <rect x="112" y="50" width="80" height="6" fill="#16233f"/>
+          <circle cx="185" cy="14" r="11" fill="#2e7d32"/><text x="185" y="18" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">$</text>
+        </svg>
+        <div class="badge">10</div>
+        <div class="banner">300% CLAIM</div>
+      </div>
+      <div class="loc" style="color:#2456a6">WASHINGTON &middot; POLITICS <span class="pill claim">CLAIM</span></div>
+      <h2>Trump touts shipyard, claims Iran at 300%</h2>
+      <p>At a shipyard opening, Trump claims Iran&rsquo;s economy is collapsing, inflation near 300%.</p>
+      <div class="src">Source: Fox News &middot; White House</div>
+    </div>
+
+    <!-- 11 REAL MADRID -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#e2f0e2"/>
+          <rect x="0" y="44" width="200" height="14" fill="#2e7d32"/>
+          <path d="M0 44 L200 44" stroke="#fff" stroke-width="2"/>
+          <circle cx="70" cy="26" r="14" fill="#fffdf4" stroke="#16233f" stroke-width="2"/>
+          <path d="M70 12 l4 8 -8 0 Z M58 22 l8 4 -4 8 Z M82 22 l-8 4 4 8 Z" fill="#16233f"/>
+          <rect x="120" y="10" width="18" height="26" fill="#b3261e" stroke="#16233f" stroke-width="1.5" transform="rotate(6 129 23)"/>
+          <g><rect x="140" y="30" width="52" height="16" fill="#16233f"/><text x="166" y="42" font-size="11" font-weight="bold" fill="#ffe9a8" text-anchor="middle">2 &ndash; 1</text></g>
+        </svg>
+        <div class="badge">11</div>
+        <div class="banner">ALAVES 2&ndash;1 MADRID</div>
+      </div>
+      <div class="loc" style="color:#0f766e">VITORIA &middot; SPORT <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Real Madrid beaten; Bellingham sent off</h2>
+      <p>Alaves stun Real Madrid 2&ndash;1 in La Liga. Madrid drop to third, three points off leaders Barcelona.</p>
+      <div class="src">Source: Al Jazeera</div>
+    </div>
+
+    <!-- 12 MIKE LOVE -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#f8e8f0"/>
+          <path d="M30 46 Q60 20 96 30 Q130 40 150 22" fill="none" stroke="#b03060" stroke-width="2.5"/>
+          <ellipse cx="70" cy="34" rx="18" ry="13" fill="#d98a3d" stroke="#16233f" stroke-width="2"/>
+          <circle cx="70" cy="34" r="5" fill="#16233f"/>
+          <rect x="84" y="28" width="34" height="6" fill="#8a6d3b" transform="rotate(-12 101 31)"/>
+          <rect x="132" y="14" width="10" height="18" rx="5" fill="#16233f"/>
+          <rect x="134" y="32" width="6" height="16" fill="#16233f"/>
+          <text x="168" y="44" font-size="16" font-weight="bold" fill="#b03060">85</text>
+        </svg>
+        <div class="badge">12</div>
+        <div class="banner">AGE 85</div>
+      </div>
+      <div class="loc" style="color:#b03060">LOS ANGELES &middot; CULTURE <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Beach Boys&rsquo; Mike Love dies at 85</h2>
+      <p>The Beach Boys frontman and co-founder dies aged 85, the band&rsquo;s voice on a generation of hits.</p>
+      <div class="src">Source: NPR &middot; BBC</div>
+    </div>
+
+    <!-- 13 KAMCHATKA -->
+    <div class="card">
+      <div class="scene">
+        <svg viewBox="0 0 200 58" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="58" fill="#e8eef7"/>
+          <path d="M60 50 L100 10 L140 50 Z" fill="#7a8699" stroke="#16233f" stroke-width="2"/>
+          <path d="M92 20 L100 10 L108 20 L104 24 L100 18 L96 24 Z" fill="#fffdf4"/>
+          <path d="M100 10 Q106 2 112 8 Q108 14 100 12" fill="#e2571e"/>
+          <path d="M8 46 L30 38 L52 48 L76 36 L100 46 L124 38 L148 48 L172 36 L192 44" fill="none" stroke="#b3261e" stroke-width="2.5"/>
+          <path d="M8 54 L200 54" stroke="#16233f" stroke-width="1.5"/>
+        </svg>
+        <div class="badge">13</div>
+        <div class="banner">M6.2</div>
+      </div>
+      <div class="loc" style="color:#d96c00">KAMCHATKA &middot; DISASTER <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Magnitude 6.2 quake hits Kamchatka</h2>
+      <p>A magnitude 6.2 earthquake strikes Russia&rsquo;s Kamchatka Peninsula. No casualties reported so far.</p>
+      <div class="src">Source: Yeni Safak</div>
+    </div>
+
+  </div>
+
+  <!-- ================= BRIEFS ================= -->
+  <div class="briefs">
+    <div class="blab">ALSO TODAY &mdash; BRIEFS 14&ndash;36</div>
+    <div class="cols">
+      <div>
+        <div class="brief"><span class="n" style="color:#d96c00">14</span><span><span class="lead">Uganda:</span> Africa&rsquo;s first mRNA Ebola vaccine trial begins.</span><span class="src">OneTurn</span></div>
+        <div class="brief"><span class="n" style="color:#2456a6">15</span><span><span class="lead">Belgium:</span> Google halts &ldquo;illegal&rdquo; AI data centre build.</span><span class="src">BBC</span></div>
+        <div class="brief"><span class="n" style="color:#2456a6">16</span><span><span class="lead">Switzerland:</span> Swiss vote on easing arms export rules.</span><span class="src">Euronews</span></div>
+        <div class="brief"><span class="n" style="color:#2456a6">17</span><span><span class="lead">Europe:</span> Eight states urge Palestinian elections in 2027.</span><span class="src">BBC</span></div>
+        <div class="brief"><span class="n" style="color:#2e7d32">18</span><span><span class="lead">Taiwan:</span> Opposition holds Taipei; Beijing urges unity.</span><span class="src">BBC</span></div>
+        <div class="brief"><span class="n" style="color:#0f766e">19</span><span><span class="lead">Peru &amp; Ecuador:</span> Floods as El Ni&ntilde;o brings torrential rain.</span><span class="src">BBC</span></div>
+        <div class="brief"><span class="n" style="color:#0f766e">20</span><span><span class="lead">Mexico:</span> UN rapporteur lands after Costa Rica refusal.</span><span class="src">Yeni Safak</span></div>
+        <div class="brief"><span class="n" style="color:#b3261e">21</span><span><span class="lead">Yemen:</span> Armed men seize cargo ship, UK agency says.</span><span class="src">UKMTO</span></div>
+      </div>
+      <div>
+        <div class="brief"><span class="n" style="color:#d96c00">22</span><span><span class="lead">Algeria:</span> Local elections end; ballot count begins.</span><span class="src">Wires</span></div>
+        <div class="brief"><span class="n" style="color:#2456a6">23</span><span><span class="lead">Tirana:</span> 8 hurt, 3 held as activists clash with police.</span><span class="src">Report</span></div>
+        <div class="brief"><span class="n" style="color:#2e7d32">24</span><span><span class="lead">Okinawa:</span> US military contractor detained for trespassing.</span><span class="src">Wires</span></div>
+        <div class="brief"><span class="n" style="color:#0f766e">25</span><span><span class="lead">Minneapolis:</span> Somali-American Uber driver dies after attack.</span><span class="src">Al Jazeera</span></div>
+        <div class="brief"><span class="n" style="color:#2456a6">26</span><span><span class="lead">Europe:</span> Russia-linked subversion up 16%, report says.</span><span class="src">Report</span></div>
+        <div class="brief"><span class="n" style="color:#2456a6">27</span><span><span class="lead">Kyiv:</span> 1,960 drones, 1,600 bombs fired at Ukraine in a week.</span><span class="src">NV</span></div>
+        <div class="brief"><span class="n" style="color:#0f766e">28</span><span><span class="lead">NFL:</span> Week 12 Sunday games begin; 49ers host Seahawks.</span><span class="src">CBS</span></div>
+        <div class="brief"><span class="n" style="color:#0f766e">29</span><span><span class="lead">Washington:</span> Reflecting Pool to be refilled after vandalism.</span><span class="src">Fox News</span></div>
+      </div>
+      <div>
+        <div class="brief"><span class="n" style="color:#d96c00">30</span><span><span class="lead">Nigeria:</span> Eyes major role in the $8T halal economy.</span><span class="src">Yeni Safak</span></div>
+        <div class="brief"><span class="n" style="color:#b3261e">31</span><span><span class="lead">Ankara:</span> T&uuml;rkiye reaffirms support for Palestinians.</span><span class="src">Yeni Safak</span></div>
+        <div class="brief"><span class="n" style="color:#0f766e">32</span><span><span class="lead">US schools:</span> Harvard study: strict phone bans work.</span><span class="src">Morning Briefing</span></div>
+        <div class="brief"><span class="n" style="color:#2e7d32">33</span><span><span class="lead">Seoul:</span> Samsung shows board a humanoid robot prototype.</span><span class="src">Morning Briefing</span></div>
+        <div class="brief"><span class="n" style="color:#0f766e">34</span><span><span class="lead">US pilot:</span> Tells Trump he prefers F-16 over F-35 and F-22.</span><span class="src">Yeni Safak</span></div>
+        <div class="brief"><span class="n" style="color:#b3261e">35</span><span><span class="lead">Starlink:</span> Musk &ldquo;enraged&rdquo; over Iran&rsquo;s use in US attacks.</span><span class="src">NDTV</span></div>
+        <div class="brief"><span class="n" style="color:#2456a6">36</span><span><span class="lead">UK base:</span> US troops downed drones at UK site, FT reports.</span><span class="src">FT</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="datecheck">
+    <b>DATE CHECK</b> &mdash; Left out: United Fidelity closure (Fri 27 Nov) &middot; Eagles 39&ndash;38 Cowboys (Thu 26 Nov) &middot; Steelers 27&ndash;5 Broncos (Fri 27 Nov) &middot; 1,246-drone claim (Sat 28 Nov) &middot; Macy&rsquo;s parade (Thu 26 Nov). <b>Not yet:</b> Spain&rsquo;s final result &mdash; polls closed 19:00 UTC, count under way.
+  </div>
+
+  <div class="footer">
+    <span><b>HOW SURE:</b> CONFIRMED = 2+ outlets &middot; OFFICIAL = on record &middot; REPORTED = one outlet &middot; CLAIM = one side&rsquo;s account</span>
+    <span>Scenes drawn in code, not photographs &middot; All 36 stories first reported Sun 29 Nov 2026</span>
+  </div>
+
+</div>
+</body>
+</html>
