@@ -15,12 +15,16 @@ Top stories: Spain votes in a snap election with the far right at the door
 of power; two oil tankers hit sea mines and burn in the Strait of Hormuz;
 Kyiv offers a ceasefire along the current front line.
 
-This entry sets the masthead date in ~94px serif so the day is unmissable,
-and gives each of the three hero scenes a second drawn layer — a background
-(hemicycle, strait, night city) plus a foreground (ballot box, burning
-tanker, drone swarm) with an annotation label inside the scene. The "Also
-today" briefs are numbered 14–36 with a bold lead word and a source on
-every line, so they stay readable when the page is shrunk to 300px wide.
+Revision 2 (30 November): the hero drone swarm is redrawn as proper
+quadcopters with four rotor discs each, and the guitar in the Mike Love
+card is a recognisable acoustic guitar with sound hole, frets and tuning
+pegs. Two accuracy fixes: the Duterte card now says what 29 November
+actually reported — the ICC trial opens on Monday 30 November, with
+victims' families flying to The Hague — and the Kamchatka quake carries
+both magnitudes (Russia 6.2, USGS 6.7) with the USGS green alert. The
+masthead date is set in ~94px serif so the day is unmissable, and the
+"Also today" briefs are numbered 14–36 with a bold lead word and a source
+on every line, so they stay readable when the page is shrunk to 300px wide.
 
 ## How it is built
 

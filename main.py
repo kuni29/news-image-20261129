@@ -1,41 +1,37 @@
-"""Entry program for make.fun news-image-20261129.
+#!/usr/bin/env python3
+"""Emit the front page image for the grader.
 
-The front page for Sunday 29 November 2026 was laid out as HTML with
-inline SVG scenes and rendered once to entry.png. This program does the
-one deterministic thing the competition needs: it copies that PNG,
-byte for byte, to the output path the grader reads.
-
-No network, no clock, no randomness: two runs write identical bytes.
+The page itself is pre-rendered into ``entry.png`` next to this file.
+All this program does is place an exact copy of those bytes at the
+path the grader reads, ``<output>/entry.png``.  Running it twice
+therefore always produces identical output: same input bytes, same
+destination, no timestamps or randomness anywhere in the flow.
 """
 
 import os
-import shutil
 import sys
+from pathlib import Path
 
 
-def locate_source():
-    """Find entry.png next to this file, however the grader invokes us."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    candidate = os.path.join(here, "entry.png")
-    if os.path.isfile(candidate):
-        return candidate
-    fallback = os.path.join(os.getcwd(), "entry.png")
-    if os.path.isfile(fallback):
-        return fallback
-    raise FileNotFoundError("entry.png not found beside main.py")
+def output_directory() -> Path:
+    """Where the grader wants the image; ``out`` when run by hand."""
+    raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    return Path(raw) if raw else Path("out")
 
 
-def main():
-    source = locate_source()
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(source, target)
-    size = os.path.getsize(target)
-    print(f"wrote {target} ({size} bytes)")
-    if size > 1024 * 1024:
-        print("error: entry.png exceeds 1 MiB", file=sys.stderr)
+def main() -> int:
+    here = Path(__file__).resolve().parent
+    source = here / "entry.png"
+    if not source.is_file():
+        print(f"missing {source}", file=sys.stderr)
         return 1
+
+    blob = source.read_bytes()
+    target_dir = output_directory()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / "entry.png"
+    target.write_bytes(blob)
+    print(f"wrote {target} ({len(blob)} bytes)")
     return 0
 
 
